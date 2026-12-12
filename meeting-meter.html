@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#140e20">
+<meta name="description" content="شوف تكلفة الاجتماع وهو شغال، لحظة بلحظة. See the live cost of a meeting as it ticks.">
+<title>عدّاد الاجتماع | Meeting Meter</title>
+
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzE0MGUyMCIvPjxyZWN0IHg9IjQwIiB5PSI0MCIgd2lkdGg9IjQzMiIgaGVpZ2h0PSI0MzIiIHJ4PSI5NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM2EyZjU1IiBzdHJva2Utd2lkdGg9IjEwIi8+PGNpcmNsZSBjeD0iMjU2IiBjeT0iMjc2IiByPSIxNDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M0YjVmZCIgc3Ryb2tlLXdpZHRoPSIyMiIvPjxwYXRoIGQ9Ik0yNTYgMTk2djgwbDU2IDQwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmMGFiZmMiIHN0cm9rZS13aWR0aD0iMjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yMDYgODRoMTAwIiBzdHJva2U9IiNjNGI1ZmQiIHN0cm9rZS13aWR0aD0iMjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yNTYgODR2NDAiIHN0cm9rZT0iI2M0YjVmZCIgc3Ryb2tlLXdpZHRoPSIyMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+Cg==" type="image/svg+xml">
+
+<style>
+:root{color-scheme:dark;--bg:#140e20;--panel:#1e1730;--line:#3a2f55;--ink:#f4f0ff;--muted:#b3a9d1;--accent:#c4b5fd;--hot:#f0abfc;--good:#86efac}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);background:radial-gradient(700px 420px at 15% -5%,#2d1f4d 0%,transparent 70%),var(--bg);font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;line-height:1.55}
+.wrap{width:min(560px,calc(100% - 32px));margin-inline:auto}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px;border-block-end:1px solid #3a2f5566}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem}
+.brand img{width:34px;height:34px}
+.control{min-height:44px;border:1px solid var(--line);border-radius:12px;background:#1a1428;color:var(--ink);padding:8px 14px;font:inherit;cursor:pointer}
+.control:hover{border-color:var(--accent)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1{font-size:clamp(1.5rem,5vw,2.1rem);margin:16px 0 4px;letter-spacing:-.02em}
+h1 span{color:var(--accent)}
+.sub{color:var(--muted);margin:0 0 14px;max-width:52ch}
+.card{background:linear-gradient(160deg,#241a3a,var(--panel));border:1px solid var(--line);border-radius:16px;padding:16px;margin-block-end:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.field{display:flex;flex-direction:column;gap:4px;flex:1;min-width:100px}
+.field label{font-size:.78rem;color:var(--muted);font-weight:650;overflow-wrap:anywhere}
+input{min-height:44px;border:1px solid var(--line);border-radius:10px;background:#171126;color:var(--ink);padding:8px 10px;font:inherit;width:100%}
+input::placeholder{color:#6b5f8c}
+.meter{text-align:center;padding-block:26px 18px}
+.meter .amount{font-size:clamp(2.6rem,11vw,4.4rem);font-weight:850;letter-spacing:-.02em;color:var(--hot);font-variant-numeric:tabular-nums;line-height:1.1}
+.meter .clock{font-size:1.3rem;color:var(--muted);font-variant-numeric:tabular-nums;margin-block-start:6px}
+.meter .rate{font-size:.9rem;color:var(--muted);margin-block-start:8px}
+.running .amount{animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.82}}
+.btn{background:var(--accent);color:#241543;border:0;border-radius:12px;min-height:48px;padding:10px 20px;font:inherit;font-weight:800;cursor:pointer;font-size:1.02rem}
+.btn.secondary{background:#1a1428;color:var(--ink);border:1px solid var(--line)}
+.btn.danger{background:transparent;color:#fca5a5;border:1px solid #6b3548}
+.btn:hover{filter:brightness(1.08)}
+.controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-block-start:14px}
+.summary{display:none}
+.summary.show{display:block}
+.summary table{width:100%;border-collapse:collapse;font-size:.95rem}
+.summary td{padding:8px 4px;border-block-end:1px solid #2d2345}
+.summary td:last-child{text-align:end;font-weight:700;font-variant-numeric:tabular-nums}
+.notice{border:1px solid #3a5c52;background:#10241f;color:var(--good);border-radius:12px;padding:10px 12px;font-size:.9rem;margin-block:10px}
+.muted{color:var(--muted);font-size:.9rem}
+footer{color:var(--muted);font-size:.85rem;padding-block:18px 26px;border-block-start:1px solid #3a2f5566;margin-block-start:22px}
+@media(max-width:520px){.wrap{width:calc(100% - 24px)}}
+</style>
+</head>
+<body>
+<nav class="wrap" aria-label="Collection" style="padding-block:9px"><a id="collectionBack" href="index.html" style="color:inherit;display:inline-block;padding-block:8px">كل النماذج · All demos</a></nav>
+<header class="wrap top">
+  <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzE0MGUyMCIvPjxyZWN0IHg9IjQwIiB5PSI0MCIgd2lkdGg9IjQzMiIgaGVpZ2h0PSI0MzIiIHJ4PSI5NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM2EyZjU1IiBzdHJva2Utd2lkdGg9IjEwIi8+PGNpcmNsZSBjeD0iMjU2IiBjeT0iMjc2IiByPSIxNDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M0YjVmZCIgc3Ryb2tlLXdpZHRoPSIyMiIvPjxwYXRoIGQ9Ik0yNTYgMTk2djgwbDU2IDQwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmMGFiZmMiIHN0cm9rZS13aWR0aD0iMjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yMDYgODRoMTAwIiBzdHJva2U9IiNjNGI1ZmQiIHN0cm9rZS13aWR0aD0iMjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yNTYgODR2NDAiIHN0cm9rZT0iI2M0YjVmZCIgc3Ryb2tlLXdpZHRoPSIyMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+Cg==" alt=""><bdi>Meeting Meter</bdi><span>عدّاد الاجتماع</span></div>
+  <button type="button" class="control" id="langBtn" lang="en" aria-label="Switch to English">English</button>
+</header>
+<main class="wrap">
+  <h1 id="headline"></h1>
+  <p class="sub" id="subline"></p>
+
+  <div class="card">
+    <div class="row">
+      <div class="field" style="flex:0 0 76px;min-width:0"><label for="attendees" id="attLbl"></label><input id="attendees" inputmode="numeric" value="5"></div>
+      <div class="field" style="flex:1;min-width:80px"><label for="rate" id="rateLbl"></label><input id="rate" inputmode="decimal" value="150"></div>
+      <div class="field" style="flex:0 0 78px;min-width:0"><label for="currency" id="curLbl"></label><input id="currency" maxlength="5" value="SAR" style="text-transform:uppercase"></div>
+    </div>
+    <p class="muted" id="rateExplain" style="margin-block-end:0"></p>
+  </div>
+
+  <div class="card meter" id="meterCard">
+    <div class="amount" id="amount">0</div>
+    <div class="clock" id="clock">00:00:00</div>
+    <div class="rate" id="perMin"></div>
+    <div class="controls">
+      <button type="button" class="btn" id="startBtn"></button>
+      <button type="button" class="btn secondary" id="pauseBtn" hidden></button>
+      <button type="button" class="btn danger" id="resetBtn" hidden></button>
+    </div>
+  </div>
+
+  <div class="card summary" id="summaryCard">
+    <h2 id="sumTitle" style="margin:0 0 8px;font-size:1.05rem"></h2>
+    <table><tbody id="sumBody"></tbody></table>
+    <div class="controls" style="justify-content:flex-start">
+      <button type="button" class="btn" id="copyBtn"></button>
+    </div>
+    <p class="notice" id="copiedMsg" hidden></p>
+  </div>
+</main>
+<footer class="wrap" id="footNote"></footer>
+<script>
+'use strict';
+const STR={
+ ar:{
+  title:'عدّاد الاجتماع | Meeting Meter',
+  headline:'كم يكلّف هذا الاجتماع <span>الآن</span>؟',
+  subline:'اكتب عدد الحضور ومتوسط التكلفة بالساعة، وشغّل العدّاد. بترى تكلفة الاجتماع تتزايد لحظة بلحظة، وملخص في النهاية.',
+  attLbl:'الحضور', rateLbl:'التكلفة/الساعة للشخص', curLbl:'العملة',
+  rateExplain:'قدّر الراتب بالساعة أو تكلفة الوقت. الأرقام تبقى على جهازك.',
+  start:'ابدأ العدّاد', pause:'إيقاف مؤقت', resume:'استئناف', reset:'إنهاء وتصفير',
+  perMin:'يكلف {m} كل دقيقة', waiting:'جاهز. اضغط ابدأ عند بداية الاجتماع.',
+  sumTitle:'ملخص الاجتماع', sumDur:'المدة', sumTotal:'التكلفة الإجمالية', sumPer:'تكلفة كل شخص', sumAtt:'الحضور',
+  copy:'انسخ الملخص', copied:'تم النسخ.',
+  foot:'لا نجمع أي بيانات. الإعدادات محفوظة على جهازك فقط.',
+  summaryText:'ملخص الاجتماع: مدة {dur}، تكلفة إجمالية {total}، لكل شخص {per} ({att} حضور).',
+  err:'اكتب عدد حضور وتكلفة صحيحة أكبر من صفر.'
+ },
+ en:{
+  title:'Meeting Meter | Live meeting cost',
+  headline:'What is this meeting <span>costing now</span>?',
+  subline:'Enter attendees and average hourly cost, start the meter, and watch the meeting\'s cost grow in real time, with a summary at the end.',
+  attLbl:'Attendees', rateLbl:'Hourly cost / person', curLbl:'Currency',
+  rateExplain:'Estimate hourly salary or time cost. Numbers stay on your device.',
+  start:'Start the meter', pause:'Pause', resume:'Resume', reset:'End & reset',
+  perMin:'costs {m} per minute', waiting:'Ready. Press start when the meeting begins.',
+  sumTitle:'Meeting summary', sumDur:'Duration', sumTotal:'Total cost', sumPer:'Cost per person', sumAtt:'Attendees',
+  copy:'Copy summary', copied:'Copied.',
+  foot:'No data collected. Settings stay on your device only.',
+  summaryText:'Meeting summary: {dur}, total {total}, per person {per} ({att} attendees).',
+  err:'Enter attendees and an hourly cost above zero.'
+ }
+};
+const LS='meetingmeter.v1';
+let lang='ar',cfg={att:5,rate:150,cur:'SAR'};
+let elapsed=0,startedAt=null,running=false,tick=null;
+try{const d=JSON.parse(localStorage.getItem(LS)||'{}');if(d.cfg)cfg=d.cfg;if(d.lang)lang=d.lang;}catch(e){}
+const $=id=>document.getElementById(id);
+const T=()=>STR[lang];
+function save(){try{localStorage.setItem(LS,JSON.stringify({cfg,lang}));}catch(e){}}
+function fmtMoney(n){const v=Math.round(n*100)/100;return v.toLocaleString(lang==='ar'?'ar-EG':'en-US',{minimumFractionDigits:0,maximumFractionDigits:2})+' '+cfg.cur;}
+function fmtDur(s){s=Math.floor(s);const h=String(Math.floor(s/3600)).padStart(2,'0'),m=String(Math.floor(s%3600/60)).padStart(2,'0'),x=String(s%60).padStart(2,'0');return h+':'+m+':'+x;}
+function nowElapsed(){return elapsed+(running?(performance.now()-startedAt)/1000:0);}
+function costPerSec(){return (cfg.att*cfg.rate)/3600;}
+function draw(){
+ const e=nowElapsed(),c=e*costPerSec();
+ $('amount').textContent=fmtMoney(c);
+ $('clock').textContent=fmtDur(e);
+}
+function loop(){draw();}
+function render(){
+ const t=T();document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.title=t.title;
+ $('langBtn').textContent=lang==='ar'?'English':'العربية';$('langBtn').lang=lang==='ar'?'en':'ar';
+ $('headline').innerHTML=t.headline;$('subline').textContent=t.subline;
+ $('attLbl').textContent=t.attLbl;$('rateLbl').textContent=t.rateLbl;$('curLbl').textContent=t.curLbl;
+ $('rateExplain').textContent=t.rateExplain;
+ for(const id of ['attendees','rate','currency'])$(id).disabled=running||elapsed>0;
+ $('attendees').value=cfg.att;$('rate').value=cfg.rate;$('currency').value=cfg.cur;
+ $('startBtn').textContent=running?t.pause:(elapsed>0?t.resume:t.start);
+ $('pauseBtn').hidden=true;$('resetBtn').hidden=!(elapsed>0||running);$('resetBtn').textContent=t.reset;
+ $('perMin').textContent=elapsed>0||running?t.perMin.replace('{m}',fmtMoney(costPerSec()*60)):t.waiting;
+ $('meterCard').classList.toggle('running',running);
+ $('sumTitle').textContent=t.sumTitle;$('copyBtn').textContent=t.copy;$('copiedMsg').textContent=t.copied;
+ $('footNote').textContent=t.foot;
+ draw();
+}
+function validInputs(){
+ const norm=s=>s.trim().replace(/[٠-٩۰-۹]/g,d=>d.charCodeAt(0)%16).replace('٫','.');
+ const aa=norm($('attendees').value),rr=norm($('rate').value);
+ const a=/^\d+$/.test(aa)?Number(aa):NaN;
+ const r=/^\d+(?:\.\d+)?$/.test(rr)?Number(rr):NaN;
+ const c=($('currency').value.trim().toUpperCase());
+ if(!isFinite(a)||a<1||a>1000||!isFinite(r)||r<=0||r>1e7||!/^[A-Z]{3}$/.test(c))return null;
+ return {att:a,rate:r,cur:c};
+}
+function syncCfg(){const v=validInputs();if(v){cfg=v;save();}}
+$('startBtn').addEventListener('click',()=>{
+ const v=(running||elapsed>0)?cfg:validInputs();
+ if(!v){$('perMin').textContent=T().err;$('perMin').style.color='#fca5a5';setTimeout(()=>{$('perMin').style.color='';},2200);return;}
+ cfg=v;save();
+ if(running){elapsed=nowElapsed();running=false;clearInterval(tick);}
+ else{running=true;startedAt=performance.now();tick=setInterval(loop,250);}
+ render();
+});
+$('resetBtn').addEventListener('click',()=>{
+ const e=nowElapsed();
+ showSummary(e);
+ elapsed=0;running=false;clearInterval(tick);render();
+});
+function showSummary(e){
+ const t=T();const total=e*costPerSec();
+ $('sumBody').innerHTML=
+  '<tr><td>'+t.sumDur+'</td><td>'+fmtDur(e)+'</td></tr>'+
+  '<tr><td>'+t.sumTotal+'</td><td>'+fmtMoney(total)+'</td></tr>'+
+  '<tr><td>'+t.sumPer+'</td><td>'+fmtMoney(total/cfg.att)+'</td></tr>'+
+  '<tr><td>'+t.sumAtt+'</td><td>'+cfg.att+'</td></tr>';
+ $('summaryCard').classList.add('show');
+ $('summaryCard').dataset.text=t.summaryText.replace('{dur}',fmtDur(e)).replace('{total}',fmtMoney(total)).replace('{per}',fmtMoney(total/cfg.att)).replace('{att}',cfg.att);
+}
+$('copyBtn').addEventListener('click',async()=>{
+ const txt=$('summaryCard').dataset.text||'';
+ try{await navigator.clipboard.writeText(txt);}catch(e){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();}
+ $('copiedMsg').hidden=false;setTimeout(()=>{$('copiedMsg').hidden=true;},2400);
+});
+$('langBtn').addEventListener('click',()=>{lang=lang==='ar'?'en':'ar';save();render();});
+const qp=new URLSearchParams(location.search);
+if(qp.get('lang')==='en'||qp.get('lang')==='ar')lang=qp.get('lang');
+render();
+</script>
+</body>
+</html>
