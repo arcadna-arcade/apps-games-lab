@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e1a1c">
+<meta name="description" content="قرار محتار فيه؟ زن المعايير، قيّم الخيارات، وشوف النتيجة. Weigh your criteria, score your options, see the answer.">
+<title>ميزان القرار | Decision Scale</title>
+
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjQyIiBmaWxsPSIjMTAyZjM5Ii8+PHBhdGggZD0iTTQyIDEyOGgxMDhNNTcgMTAzbDI1LTMwIDIzIDE1IDI4LTM1IiBmaWxsPSJub25lIiBzdHJva2U9IiM2MGRjYmQiIHN0cm9rZS13aWR0aD0iMTMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg==" type="image/svg+xml">
+
+<style>
+:root{color-scheme:dark;--bg:#0e1a1c;--panel:#142528;--line:#2b454a;--ink:#f0fbfc;--muted:#a3c4c9;--accent:#67e8f9;--good:#86efac;--warn:#fcd34d}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);background:radial-gradient(700px 420px at 85% -5%,#14424d 0%,transparent 70%),var(--bg);font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;line-height:1.55}
+.wrap{width:min(620px,calc(100% - 28px));margin-inline:auto}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px;border-block-end:1px solid #2b454a66}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem}
+.brand img{width:34px;height:34px}
+.control{min-height:44px;border:1px solid var(--line);border-radius:12px;background:#112024;color:var(--ink);padding:8px 14px;font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1{font-size:clamp(1.5rem,5vw,2rem);margin:16px 0 4px}
+h1 span{color:var(--accent)}
+.sub{color:var(--muted);margin:0 0 14px;max-width:52ch}
+.steps{display:flex;gap:6px;margin-block:8px 16px;background:#0f1c1f;border:1px solid var(--line);border-radius:14px;padding:5px}
+.steps button{flex:1;min-height:44px;border:0;border-radius:10px;background:transparent;color:var(--muted);font:inherit;font-weight:700;cursor:pointer}
+.steps button[aria-selected=true]{background:var(--accent);color:#08333d}
+.panel{display:none}.panel.active{display:block}
+.card{background:linear-gradient(160deg,#1a2f34,var(--panel));border:1px solid var(--line);border-radius:16px;padding:16px;margin-block-end:14px}
+.card h2{margin:0 0 10px;font-size:1.05rem}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.field{display:flex;flex-direction:column;gap:4px;flex:1;min-width:120px}
+.field label{font-size:.8rem;color:var(--muted);font-weight:650}
+input[type=text],input:not([type]){min-height:44px;border:1px solid var(--line);border-radius:10px;background:#0d1a1d;color:var(--ink);padding:8px 10px;font:inherit;width:100%}
+input::placeholder{color:#54737a}
+.btn{background:var(--accent);color:#08333d;border:0;border-radius:10px;min-height:44px;padding:8px 16px;font:inherit;font-weight:800;cursor:pointer}
+.btn.secondary{background:#112024;color:var(--ink);border:1px solid var(--line)}
+.btn.danger{background:transparent;color:#fca5a5;border:1px solid #5f3636}
+.btn:hover{filter:brightness(1.08)}
+.item{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#0f1c1f;margin-block-start:8px}
+.item .meta{color:var(--muted);font-size:.85rem}
+.muted{color:var(--muted);font-size:.9rem}
+.err{color:#fca5a5;font-size:.88rem;min-height:1.2em;margin:6px 0 0}
+.weight{display:flex;align-items:center;gap:10px;margin-block-start:8px}
+.weight input[type=range]{flex:1;accent-color:var(--accent);min-height:36px}
+.weight .wv{width:44px;text-align:center;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+.scoregrid{display:grid;grid-template-columns:1fr;gap:10px}
+.scorecard{border:1px solid var(--line);border-radius:12px;padding:12px;background:#0f1c1f}
+.scorecard h3{margin:0 0 8px;font-size:1rem}
+.srow{display:flex;align-items:center;gap:10px;margin-block-start:6px}
+.srow .sname{flex:1;font-size:.92rem}
+.srow input[type=range]{flex:1.4;accent-color:var(--accent);min-height:32px}
+.srow .sv{width:32px;text-align:center;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+.result{border:1px solid var(--line);border-radius:12px;padding:12px;margin-block-start:8px;background:#0f1c1f}
+.result .bar{height:12px;border-radius:99px;background:#0d1a1d;margin-block-start:6px;overflow:hidden}
+.result .bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.result .rline{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.result .rv{font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+.result.winner{border-color:var(--accent);background:linear-gradient(160deg,#123a42,#0f1c1f)}
+.winnertag{color:var(--good);font-weight:800;font-size:.85rem}
+footer{color:var(--muted);font-size:.85rem;padding-block:16px 24px;border-block-start:1px solid #2b454a66;margin-block-start:20px}
+@media(max-width:520px){.wrap{width:calc(100% - 24px)}}
+</style>
+</head>
+<body>
+<nav class="wrap" aria-label="Collection" style="padding-block:9px"><a id="collectionBack" href="index.html" style="color:inherit;display:inline-block;padding-block:8px">كل النماذج · All demos</a></nav>
+<header class="wrap top">
+  <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjQyIiBmaWxsPSIjMTAyZjM5Ii8+PHBhdGggZD0iTTQyIDEyOGgxMDhNNTcgMTAzbDI1LTMwIDIzIDE1IDI4LTM1IiBmaWxsPSJub25lIiBzdHJva2U9IiM2MGRjYmQiIHN0cm9rZS13aWR0aD0iMTMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg==" alt=""><bdi>Decision Scale</bdi><span>ميزان القرار</span></div>
+  <button type="button" class="control" id="langBtn" lang="en" aria-label="Switch to English">English</button>
+</header>
+<main class="wrap">
+  <h1 id="headline"></h1>
+  <p class="sub" id="subline"></p>
+  <div class="steps" role="tablist" id="steps">
+    <button type="button" role="tab" data-step="options" aria-selected="true" id="stOptions"></button>
+    <button type="button" role="tab" data-step="criteria" aria-selected="false" id="stCriteria"></button>
+    <button type="button" role="tab" data-step="score" aria-selected="false" id="stScore"></button>
+    <button type="button" role="tab" data-step="result" aria-selected="false" id="stResult"></button>
+  </div>
+
+  <section class="panel active" id="panel-options">
+    <div class="card">
+      <h2 id="optTitle"></h2>
+      <p class="muted" id="optHint"></p>
+      <div class="row">
+        <div class="field"><input id="optName" maxlength="40" autocomplete="off"></div>
+        <div class="field" style="flex:0;justify-content:flex-end"><button type="button" class="btn" id="addOpt"></button></div>
+      </div>
+      <p class="err" id="optErr" role="alert"></p>
+      <div id="optList"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-criteria">
+    <div class="card">
+      <h2 id="critTitle"></h2>
+      <p class="muted" id="critHint"></p>
+      <div class="row">
+        <div class="field"><input id="critName" maxlength="40" autocomplete="off"></div>
+        <div class="field" style="flex:0;justify-content:flex-end"><button type="button" class="btn" id="addCrit"></button></div>
+      </div>
+      <p class="err" id="critErr" role="alert"></p>
+      <div id="critList"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-score">
+    <div class="card">
+      <h2 id="scoreTitle"></h2>
+      <p class="muted" id="scoreHint"></p>
+      <div class="scoregrid" id="scoreGrid"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-result">
+    <div class="card">
+      <h2 id="resultTitle"></h2>
+      <div id="resultList"></div>
+      <div class="row" style="margin-block-start:10px">
+        <button type="button" class="btn" id="copyBtn"></button>
+        <button type="button" class="btn danger" id="resetBtn"></button>
+      </div>
+      <p class="muted" id="copiedMsg" hidden style="color:var(--good)"></p>
+    </div>
+  </section>
+</main>
+<footer class="wrap" id="footNote"></footer>
+<script>
+'use strict';
+const STR={
+ ar:{
+  title:'ميزان القرار | Decision Scale',
+  headline:'محتار؟ <span>زِنها صح</span>',
+  subline:'اكتب خياراتك، حدد معاييرك ووزن كل معيار حسب أهميته، قيّم كل خيار من ١٠، والميزان يطلع لك الأنسب بالأرقام.',
+  stOptions:'الخيارات',stCriteria:'المعايير',stScore:'التقييم',stResult:'النتيجة',
+  optTitle:'وش الخيارات المتاحة؟',optHint:'مثال: وظيفة أ، وظيفة ب. أضف خيارين على الأقل.',optPh:'اسم الخيار',addOpt:'أضِف',
+  critTitle:'وش يهمك في القرار؟',critHint:'مثال: الراتب، الوقت، الموقع. بعد الإضافة، حدد وزن كل معيار من ١٠.',critPh:'اسم المعيار',addCrit:'أضِف',
+  scoreTitle:'قيّم كل خيار',scoreHint:'لكل خيار، أعطه درجة من ١٠ في كل معيار.',
+  resultTitle:'النتيجة بالأرقام',winner:'الأنسب حسب تقييمك',
+  copy:'انسخ النتيجة',reset:'ابدأ من جديد',copied:'تم النسخ.',
+  remove:'حذف',weight:'الأهمية',needOptions:'أضف خيارين على الأقل أولاً.',needCriteria:'أضف معيارًا واحدًا على الأقل أولاً.',
+  errName:'اكتب اسمًا',errDup:'موجود مسبقًا',confirmReset:'بيمسح كل شي. متأكد؟',
+  foot:'بياناتك محفوظة على جهازك فقط. الأداة تنظم تفكيرك وما تتخذ القرار عنك.',
+  summary:'نتيجة ميزان القرار',critLine:'{c} (أهمية {w})',
+ },
+ en:{
+  title:'Decision Scale | Weigh your options',
+  headline:'Torn between options? <span>Weigh them right</span>',
+  subline:'List your options, set your criteria and how much each one matters, score every option out of 10, and the scale shows the best fit in numbers.',
+  stOptions:'Options',stCriteria:'Criteria',stScore:'Score',stResult:'Result',
+  optTitle:'What are the options?',optHint:'e.g. Job A, Job B. Add at least two.',optPh:'Option name',addOpt:'Add',
+  critTitle:'What matters in this decision?',critHint:'e.g. Pay, time, location. After adding, set each criterion\'s weight out of 10.',critPh:'Criterion name',addCrit:'Add',
+  scoreTitle:'Score each option',scoreHint:'For every option, give a score out of 10 on each criterion.',
+  resultTitle:'The result in numbers',winner:'Best fit by your scores',
+  copy:'Copy result',reset:'Start over',copied:'Copied.',
+  remove:'Delete',weight:'Importance',needOptions:'Add at least two options first.',needCriteria:'Add at least one criterion first.',
+  errName:'Enter a name',errDup:'Already added',confirmReset:'This clears everything. Sure?',
+  foot:'Your data stays on this device only. The tool organizes your thinking; it does not decide for you.',
+  summary:'Decision Scale result',critLine:'{c} (weight {w})',
+ }
+};
+const LS='decisionscale.v1';
+let lang='ar';
+let S={options:[],criteria:[],scores:Object.create(null)};
+try{const d=JSON.parse(localStorage.getItem(LS)||'{}');if(d.lang)lang=d.lang;if(d.s){S=d.s;S.scores=Object.fromEntries(Object.entries(S.scores).map(([k,v])=>[k,Object.assign(Object.create(null),v)]));Object.setPrototypeOf(S.scores,null); }}catch(e){}
+const $=id=>document.getElementById(id);
+const T=()=>STR[lang];
+const fmtN=(n,m=1)=>Number(n).toLocaleString(lang==='ar'?'ar-EG':'en-US',{maximumFractionDigits:m});
+function save(){try{localStorage.setItem(LS,JSON.stringify({lang,s:S}));}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
+function sc(opt,crit){return (S.scores[opt]&&S.scores[opt][crit])??null;}
+function totals(){
+ if(S.options.some(o=>S.criteria.some(c=>sc(o.name,c.name)===null)))return [];
+ const wsum=S.criteria.reduce((a,c)=>a+c.weight,0)||1;
+ return S.options.map(o=>{
+   let t=0;S.criteria.forEach(c=>{t+=sc(o.name,c.name)*c.weight;});
+   return {name:o.name,raw:t,total:Math.round(t/wsum*100)/100,pct:Math.round(t/wsum/10*100)};
+ }).sort((a,b)=>b.raw-a.raw);
+}
+function render(){
+ const t=T();document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.title=t.title;
+ $('langBtn').textContent=lang==='ar'?'English':'العربية';$('langBtn').lang=lang==='ar'?'en':'ar';
+ $('headline').innerHTML=t.headline;$('subline').textContent=t.subline;
+ $('stOptions').textContent=t.stOptions;$('stCriteria').textContent=t.stCriteria;$('stScore').textContent=t.stScore;$('stResult').textContent=t.stResult;
+ $('optTitle').textContent=t.optTitle;$('optHint').textContent=t.optHint;$('optName').placeholder=t.optPh;$('addOpt').textContent=t.addOpt;
+ $('critTitle').textContent=t.critTitle;$('critHint').textContent=t.critHint;$('critName').placeholder=t.critPh;$('addCrit').textContent=t.addCrit;
+ $('scoreTitle').textContent=t.scoreTitle;$('scoreHint').textContent=t.scoreHint;$('resultTitle').textContent=t.resultTitle;
+ $('copyBtn').textContent=t.copy;$('resetBtn').textContent=t.reset;$('copiedMsg').textContent=t.copied;$('footNote').textContent=t.foot;
+ renderOptions();renderCriteria();renderScores();renderResult();
+}
+function renderOptions(){
+ const t=T();const box=$('optList');box.innerHTML='';
+ if(!S.options.length){box.innerHTML='<p class="muted" style="margin-block-start:10px">'+esc(t.needOptions)+'</p>';return;}
+ S.options.forEach(o=>{
+   const d=document.createElement('div');d.className='item';
+   d.innerHTML='<b>'+esc(o.name)+'</b><button type="button" class="btn danger" data-del-opt="'+esc(o.name)+'">'+esc(t.remove)+'</button>';
+   box.appendChild(d);});
+}
+function renderCriteria(){
+ const t=T();const box=$('critList');box.innerHTML='';
+ if(!S.criteria.length){box.innerHTML='<p class="muted" style="margin-block-start:10px">'+esc(t.needCriteria)+'</p>';return;}
+ S.criteria.forEach(c=>{
+   const d=document.createElement('div');d.className='item';d.style.display='block';
+   d.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>'+esc(c.name)+'</b><button type="button" class="btn danger" data-del-crit="'+esc(c.name)+'">'+esc(t.remove)+'</button></div>'+
+   '<div class="weight"><span class="muted">'+esc(t.weight)+'</span><input type="range" min="1" max="10" value="'+c.weight+'" data-w="'+esc(c.name)+'" aria-label="'+esc(t.weight)+' '+esc(c.name)+'"><span class="wv">'+fmtN(c.weight,0)+'</span></div>';
+   box.appendChild(d);});
+}
+function renderScores(){
+ const t=T();const box=$('scoreGrid');box.innerHTML='';
+ if(S.options.length<2||!S.criteria.length){box.innerHTML='<p class="muted">'+(S.options.length<2?esc(t.needOptions):esc(t.needCriteria))+'</p>';return;}
+ S.options.forEach(o=>{
+   const d=document.createElement('div');d.className='scorecard';
+   let h='<h3>'+esc(o.name)+'</h3>';
+   S.criteria.forEach(c=>{
+     const score=sc(o.name,c.name), choices=Array.from({length:11},(_,i)=>'<option value="'+i+'"'+(score===i?' selected':'')+'>'+fmtN(i,0)+'</option>').join('');
+     h+='<div class="srow"><span class="sname">'+esc(c.name)+'</span><select style="font:inherit;max-width:130px;min-height:44px" data-s-opt="'+esc(o.name)+'" data-s-crit="'+esc(c.name)+'" aria-label="'+esc(o.name)+' · '+esc(c.name)+'"><option value=""'+(score===null?' selected':'')+'>'+esc(lang==='ar'?'اختر درجة':'Select score')+'</option>'+choices+'</select></div>';
+
+   });
+   d.innerHTML=h;box.appendChild(d);});
+}
+function renderResult(){
+ const t=T();const box=$('resultList');box.innerHTML='';
+ if(S.options.length<2||!S.criteria.length){box.innerHTML='<p class="muted">'+(S.options.length<2?esc(t.needOptions):esc(t.needCriteria))+'</p>';return;}
+ const res=totals();if(!res.length){box.textContent=lang==='ar'?'قيّم كل الخيارات على كل المعايير أولًا.':'Score every option against every criterion first.'; return;}const top=res[0];
+ res.forEach((r,i)=>{
+   const d=document.createElement('div');d.className='result'+(r.raw===top.raw?' winner':'');
+   d.innerHTML='<div class="rline"><b>'+esc(r.name)+(r.raw===top.raw?' <span class="winnertag">· '+esc(t.winner)+'</span>':'')+'</b><span class="rv">'+'<bdi>'+fmtN(r.total)+(lang==='ar'?' من ١٠':' / 10')+'</bdi>'+'</span></div><div class="bar"><i style="width:'+r.pct+'%"></i></div>';
+   box.appendChild(d);});
+}
+function summaryText(){
+ const t=T();const res=totals();
+ const L=[t.summary+':'];
+ S.criteria.forEach(c=>L.push('· '+t.critLine.replace('{c}',c.name).replace('{w}',fmtN(c.weight,0))));
+ res.forEach((r,i)=>L.push((r.raw===res[0].raw?'★ ':'')+r.name+': '+fmtN(r.total)+'/10'));
+ return L.join('\n');
+}
+function showStep(name){
+ document.querySelectorAll('.steps button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.step===name)));
+ document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id==='panel-'+name));
+}
+document.addEventListener('click',e=>{
+ const st=e.target.closest('.steps button');if(st){showStep(st.dataset.step);return;}
+ const do_=e.target.closest('[data-del-opt]');if(do_){const n=do_.dataset.delOpt;S.options=S.options.filter(o=>o.name!==n);delete S.scores[n];save();render();return;}
+ const dc=e.target.closest('[data-del-crit]');if(dc){const n=dc.dataset.delCrit;S.criteria=S.criteria.filter(c=>c.name!==n);Object.values(S.scores).forEach(s=>delete s[n]);save();render();return;}
+});
+$('addOpt').addEventListener('click',()=>{
+ const t=T();const n=$('optName').value.trim();$('optErr').textContent='';
+ if(!n){$('optErr').textContent=t.errName;return;}
+ if(S.options.some(o=>o.name===n)){$('optErr').textContent=t.errDup;return;}
+ S.options.push({name:n});$('optName').value='';save();render();
+});
+$('addCrit').addEventListener('click',()=>{
+ const t=T();const n=$('critName').value.trim();$('critErr').textContent='';
+ if(!n){$('critErr').textContent=t.errName;return;}
+ if(S.criteria.some(c=>c.name===n)){$('critErr').textContent=t.errDup;return;}
+ S.criteria.push({name:n,weight:5});$('critName').value='';save();render();
+});
+$('optName').addEventListener('keydown',e=>{if(e.key==='Enter')$('addOpt').click();});
+$('critName').addEventListener('keydown',e=>{if(e.key==='Enter')$('addCrit').click();});
+const changeScore=e=>{
+ if(e.target.dataset&&e.target.dataset.w){const c=S.criteria.find(x=>x.name===e.target.dataset.w);if(c){c.weight=+e.target.value;e.target.nextElementSibling.textContent=fmtN(c.weight,0);save();renderResult();}return;}
+ if(e.target.dataset&&e.target.dataset.sOpt){
+   const o=e.target.dataset.sOpt,c=e.target.dataset.sCrit;
+   if(!S.scores[o])S.scores[o]=Object.create(null);if(e.target.value===''){delete S.scores[o][c];}else S.scores[o][c]=+e.target.value;
+   const sv=document.querySelector('[data-sv="'+CSS.escape(o+'|'+c)+'"]');if(sv)sv.textContent=fmtN(+e.target.value,0);
+   save();renderResult();return;}
+};
+document.addEventListener('input',changeScore);
+document.addEventListener('change',e=>{if(e.target.dataset.sOpt&&sc(e.target.dataset.sOpt,e.target.dataset.sCrit)===null)changeScore(e);});
+$('copyBtn').addEventListener('click',async()=>{
+ if(!totals().length)return;
+ const txt=summaryText();
+ try{await navigator.clipboard.writeText(txt);}catch(e){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();}
+ $('copiedMsg').hidden=false;setTimeout(()=>{$('copiedMsg').hidden=true;},2400);
+});
+$('resetBtn').addEventListener('click',()=>{if(confirm(T().confirmReset)){S={options:[],criteria:[],scores:Object.create(null)};save();render();showStep('options');}});
+$('langBtn').addEventListener('click',()=>{lang=lang==='ar'?'en':'ar';save();render();});
+const qp=new URLSearchParams(location.search);
+if(qp.get('lang')==='en'||qp.get('lang')==='ar')lang=qp.get('lang');
+render();
+if(qp.get('step')&&document.getElementById('panel-'+qp.get('step')))showStep(qp.get('step'));
+</script>
+</body>
+</html>
