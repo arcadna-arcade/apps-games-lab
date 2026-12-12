@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e1420">
+<meta name="description" content="قسّم مصاريف الرحلات والسكن والعزائم بعدل وبعملات مختلفة، بدون حساب. Split group expenses fairly across currencies, no account needed.">
+<title>قسّمها بعدل | Split Fair</title>
+
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzBlMTQyMCIvPjxyZWN0IHg9IjQwIiB5PSI0MCIgd2lkdGg9IjQzMiIgaGVpZ2h0PSI0MzIiIHJ4PSI5NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMmMzYTU1IiBzdHJva2Utd2lkdGg9IjEwIi8+PGcgc3Ryb2tlPSIjNWVlYWQ0IiBzdHJva2Utd2lkdGg9IjIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiPjxwYXRoIGQ9Ik0yNTYgMTI4djUyIi8+PHBhdGggZD0iTTE0OCAyMDBoMjE2Ii8+PHBhdGggZD0iTTE0OCAyMDBsLTQ2IDk2YTU4IDU4IDAgMCAwIDkyIDB6Ii8+PHBhdGggZD0iTTM2NCAyMDBsLTQ2IDk2YTU4IDU4IDAgMCAwIDkyIDB6Ii8+PHBhdGggZD0iTTI1NiAxODB2MTc2Ii8+PHBhdGggZD0iTTIwNiAzODBoMTAwIi8+PC9nPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjEyOCIgcj0iMTgiIGZpbGw9IiNhNzhiZmEiLz48L3N2Zz4K" type="image/svg+xml">
+
+<style>
+:root{color-scheme:dark;--bg:#0e1420;--panel:#161f30;--line:#2c3a55;--ink:#eef3ff;--muted:#a9b6d3;--accent:#5eead4;--accent2:#a78bfa;--warn:#fca5a5;--good:#86efac}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);background:radial-gradient(700px 420px at 85% -5%,#1d2a4d 0%,transparent 70%),var(--bg);font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;line-height:1.55}
+.wrap{width:min(680px,calc(100% - 32px));margin-inline:auto}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px;border-block-end:1px solid #2c3a5566}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem}
+.brand img{width:34px;height:34px}
+.control{min-height:44px;border:1px solid var(--line);border-radius:12px;background:#131b2c;color:var(--ink);padding:8px 14px;font:inherit;cursor:pointer}
+.control:hover{border-color:var(--accent)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1{font-size:clamp(1.6rem,5vw,2.3rem);margin:18px 0 4px;letter-spacing:-.02em}
+h1 span{color:var(--accent)}
+.sub{color:var(--muted);margin:0 0 16px;max-width:52ch}
+.tabs{display:flex;gap:6px;margin-block:8px 16px;background:#111a2b;border:1px solid var(--line);border-radius:14px;padding:5px}
+.tabs button{flex:1;min-height:44px;border:0;border-radius:10px;background:transparent;color:var(--muted);font:inherit;font-weight:700;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--accent);color:#06281f}
+.panel{display:none}
+.panel.active{display:block}
+.card{background:linear-gradient(160deg,#1a2438,var(--panel));border:1px solid var(--line);border-radius:16px;padding:16px;margin-block-end:14px}
+.card h2{margin:0 0 10px;font-size:1.05rem}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.field{display:flex;flex-direction:column;gap:4px;flex:1;min-width:120px}
+.field label{font-size:.8rem;color:var(--muted);font-weight:650}
+input,select{min-height:44px;border:1px solid var(--line);border-radius:10px;background:#0f1626;color:var(--ink);padding:8px 10px;font:inherit;width:100%}
+input::placeholder{color:#5f6d8c}
+.btn{background:var(--accent);color:#06281f;border:0;border-radius:10px;min-height:44px;padding:8px 16px;font:inherit;font-weight:800;cursor:pointer}
+.btn.secondary{background:#131b2c;color:var(--ink);border:1px solid var(--line)}
+.btn.danger{background:transparent;color:var(--warn);border:1px solid #7f3b46}
+.btn:hover{filter:brightness(1.08)}
+.list{display:flex;flex-direction:column;gap:8px;margin-block-start:10px}
+.item{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#111a2b}
+.item .who{font-weight:700}
+.item .meta{color:var(--muted);font-size:.85rem}
+.item button{min-height:36px;min-width:36px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-block-start:6px}
+.rate-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:1 1 100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#0f1626}
+.rate-row input{width:110px;flex:0 0 auto}
+.rate-sentence{font-weight:650}
+.rate-example{flex-basis:100%;color:var(--good);font-size:.85rem}
+.chip{border:1px solid var(--line);border-radius:999px;background:#0f1626;color:var(--muted);min-height:40px;padding:6px 14px;font:inherit;cursor:pointer}
+.chip[aria-pressed=true]{background:#1d3a3a;border-color:var(--accent);color:var(--accent);font-weight:700}
+.muted{color:var(--muted);font-size:.9rem}
+.err{color:var(--warn);font-size:.88rem;min-height:1.2em;margin:6px 0 0}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:1.05rem;font-weight:800;border-block-start:1px dashed var(--line);padding-block-start:10px;margin-block-start:10px}
+.total b{color:var(--accent);font-size:1.25rem}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{padding:8px 6px;text-align:start;border-block-end:1px solid #22304b}
+th{color:var(--muted);font-size:.78rem;font-weight:650}
+td.num,th.num{text-align:end;font-variant-numeric:tabular-nums}
+.pos{color:var(--good);font-weight:700}
+.neg{color:var(--warn);font-weight:700}
+.transfer{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:12px;background:#111a2b;margin-block-end:8px}
+.transfer .arrow{color:var(--accent);font-weight:800;font-size:1.2rem}
+[dir=rtl] .arrow{transform:scaleX(-1)}
+.transfer .amt{margin-inline-start:auto;font-weight:800;color:var(--accent)}
+.notice{border:1px solid #3a5c52;background:#10241f;color:var(--good);border-radius:12px;padding:10px 12px;font-size:.9rem;margin-block:10px}
+footer{color:var(--muted);font-size:.85rem;padding-block:18px 26px;border-block-start:1px solid #2c3a5566;margin-block-start:22px}
+@media(max-width:520px){.wrap{width:calc(100% - 24px)}}
+</style>
+</head>
+<body>
+<nav class="wrap" aria-label="Collection / المجموعة" style="padding-block:9px"><a id="collectionBack" href="index.html" style="color:inherit;display:inline-block;padding-block:8px">كل النماذج · All demos</a></nav>
+<header class="wrap top">
+  <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzBlMTQyMCIvPjxyZWN0IHg9IjQwIiB5PSI0MCIgd2lkdGg9IjQzMiIgaGVpZ2h0PSI0MzIiIHJ4PSI5NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMmMzYTU1IiBzdHJva2Utd2lkdGg9IjEwIi8+PGcgc3Ryb2tlPSIjNWVlYWQ0IiBzdHJva2Utd2lkdGg9IjIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiPjxwYXRoIGQ9Ik0yNTYgMTI4djUyIi8+PHBhdGggZD0iTTE0OCAyMDBoMjE2Ii8+PHBhdGggZD0iTTE0OCAyMDBsLTQ2IDk2YTU4IDU4IDAgMCAwIDkyIDB6Ii8+PHBhdGggZD0iTTM2NCAyMDBsLTQ2IDk2YTU4IDU4IDAgMCAwIDkyIDB6Ii8+PHBhdGggZD0iTTI1NiAxODB2MTc2Ii8+PHBhdGggZD0iTTIwNiAzODBoMTAwIi8+PC9nPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjEyOCIgcj0iMTgiIGZpbGw9IiNhNzhiZmEiLz48L3N2Zz4K" alt=""><bdi>Split Fair</bdi><span id="brandAr">قسّمها بعدل</span></div>
+  <button type="button" class="control" id="langBtn" lang="en" aria-label="Switch to English">English</button>
+</header>
+<main class="wrap">
+  <h1 id="headline"></h1>
+  <p class="sub" id="subline"></p>
+
+  <div class="tabs" role="tablist" id="tabs">
+    <button type="button" role="tab" data-tab="people" aria-selected="true" id="tabPeople"></button>
+    <button type="button" role="tab" data-tab="expenses" aria-selected="false" id="tabExpenses"></button>
+    <button type="button" role="tab" data-tab="settle" aria-selected="false" id="tabSettle"></button>
+  </div>
+
+  <section class="panel active" id="panel-people" role="tabpanel">
+    <div class="card">
+      <h2 id="addPersonTitle"></h2>
+      <div class="row">
+        <div class="field"><label for="personName" id="personNameLbl"></label><input id="personName" maxlength="30" autocomplete="off"></div>
+        <div class="field" style="justify-content:flex-end;flex:0"><button type="button" class="btn" id="addPerson"></button></div>
+      </div>
+      <p class="err" id="peopleErr" role="alert"></p>
+      <div class="list" id="peopleList"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-expenses" role="tabpanel">
+    <div class="card" id="expenseForm">
+      <h2 id="addExpenseTitle"></h2>
+      <div class="row">
+        <div class="field"><label for="expWhat" id="expWhatLbl"></label><input id="expWhat" maxlength="60" autocomplete="off"></div>
+      </div>
+      <div class="row" style="margin-block-start:10px">
+        <div class="field" style="min-width:90px"><label for="expAmount" id="expAmountLbl"></label><input id="expAmount" inputmode="decimal" autocomplete="off" placeholder="0.00"></div>
+        <div class="field" style="flex:0;min-width:84px"><label for="expCurrency" id="expCurrencyLbl"></label><input id="expCurrency" list="currencies" maxlength="5" autocomplete="off" style="text-transform:uppercase">
+          <datalist id="currencies"><option value="SAR"><option value="EGP"><option value="AED"><option value="USD"><option value="EUR"><option value="GBP"><option value="KWD"><option value="QAR"><option value="JOD"><option value="TRY"></datalist>
+        </div>
+        <div class="field" style="min-width:100px"><label for="expPayer" id="expPayerLbl"></label><select id="expPayer"></select></div>
+      </div>
+      <div class="field" style="margin-block-start:10px"><label id="expSplitLbl"></label><div class="chips" id="splitChips"></div></div>
+      <p class="err" id="expErr" role="alert"></p>
+      <div class="row" style="margin-block-start:8px"><button type="button" class="btn" id="addExpense"></button></div>
+    </div>
+    <div class="card">
+      <h2 id="ratesTitle"></h2>
+      <p class="muted" id="ratesHint"></p>
+      <div class="row" id="rateFields"></div>
+    </div>
+    <div class="card">
+      <h2 id="expenseListTitle"></h2>
+      <div class="list" id="expenseList"></div>
+      <div class="total"><span id="grandTotalLbl"></span><b id="grandTotal"></b></div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-settle" role="tabpanel">
+    <div class="card">
+      <h2 id="balancesTitle"></h2>
+      <div id="balanceWrap"></div>
+    </div>
+    <div class="card">
+      <h2 id="planTitle"></h2>
+      <p class="muted" id="planHint"></p>
+      <div id="planList"></div>
+      <div class="row" style="margin-block-start:10px">
+        <button type="button" class="btn" id="copySummary"></button>
+        <button type="button" class="btn secondary" id="exportBtn"></button>
+        <button type="button" class="btn secondary" id="importBtn"></button>
+        <button type="button" class="btn danger" id="resetBtn"></button>
+      </div>
+      <p class="notice" id="copiedMsg" hidden></p>
+      <input type="file" id="importFile" accept="application/json" hidden>
+    </div>
+  </section>
+</main>
+<footer class="wrap" id="footNote"></footer>
+<script>
+'use strict';
+const STR = {
+  ar: {
+    title:'قسّمها بعدل | Split Fair', headline:'قسّم المصاريف <span>بعدل</span>',
+    subline:'رحلة، سكن مشترك، عزيمة: سجّل مين دفع وكم، حتى بعملات مختلفة، والتطبيق يحسب نصيب كل شخص وخطة تسوية بسيطة. كل شي يبقى على جهازك، بدون حساب.',
+    tabPeople:'الأشخاص', tabExpenses:'المصاريف', tabSettle:'التسوية',
+    addPersonTitle:'أضف المشاركين', personNameLbl:'الاسم', addPerson:'أضِف', personPh:'مثال: سارة',
+    peopleEmpty:'ما أضفت أحد بعد. أضف شخصين على الأقل عشان نبدأ.',
+    paidBy:'دفع', remove:'حذف',
+    addExpenseTitle:'أضف مصروف', expWhatLbl:'الوصف', expWhatPh:'مثال: عشاء', expAmountLbl:'المبلغ', expCurrencyLbl:'العملة',
+    expPayerLbl:'مين دفع؟', expSplitLbl:'ينقسم على مين؟ (افتراضيًا الكل)', addExpense:'أضِف المصروف',
+    expensesEmpty:'لا توجد مصاريف بعد.', needPeople:'أضف شخصين على الأقل في تبويب «الأشخاص» أولاً.',
+    ratesTitle:'أسعار الصرف', ratesHint:'عندك مصاريف بأكثر من عملة. اكتب سعر كل عملة مقابل عملة الحساب',
+    baseCurrency:'عملة الحساب', rateFor:'كل 1 {cur} يساوي', rateEx:'مثال: 10 {cur} = {v} {base}',
+    expenseListTitle:'المصاريف المسجلة', grandTotalLbl:'الإجمالي بعملة الحساب',
+    balancesTitle:'أرصدة الأشخاص', planTitle:'خطة التسوية', planHint:'خطة تسوية تقديرية. نقرّب المبالغ إلى خانتين عشريتين.',
+    thName:'الاسم', thPaid:'دفع', thShare:'نصيبه', thNet:'الفرق',
+    getsBack:'له', owes:'عليه', even:'متوازن',
+    allSettled:'الكل متوازن، ما فيه تحويلات.',
+    copySummary:'انسخ الملخص', exportBtn:'تنزيل نسخة احتياطية', importBtn:'استيراد نسخة', resetBtn:'مسح الكل',
+    copied:'تم النسخ. جاهز تلصقه في واتساب أو أي مكان.',
+    confirmReset:'بيمسح كل البيانات من جهازك. متأكد؟',
+    confirmDelete:'حذف هذا العنصر؟',
+    errName:'اكتب اسمًا', errDup:'هذا الاسم موجود', errAmount:'اكتب مبلغًا صحيحًا أكبر من صفر',
+    errWhat:'اكتب وصفًا قصيرًا', errCurrency:'اكتب رمز عملة من 3 أحرف', errRate:'أدخل سعر صرف صحيحًا لكل عملة قبل التسوية: {list}',
+    errSplit:'اختر شخصًا واحدًا على الأقل للقسمة', errImport:'الملف غير صالح',
+    foot:'بياناتك محفوظة على جهازك فقط (بدون خوادم). استخدم «تنزيل نسخة احتياطية» قبل مسح بيانات المتصفح.',
+    summaryHead:'ملخص القسمة (Split Fair)', summaryTotal:'الإجمالي', summaryLine:'{name}: دفع {paid}، نصيبه {share}، {net}',
+    summaryPlan:'التسوية:', transferLine:'{from} يحوّل لـ {to}: {amt}',
+    perPerson:'للشخص', of:'من',
+  },
+  en: {
+    title:'Split Fair | Split expenses fairly', headline:'Split expenses <span>fairly</span>',
+    subline:'Trips, roommates, dinners: log who paid what, even in different currencies, and get each person\'s share plus a simple plan to settle up. Everything stays on your device, no account.',
+    tabPeople:'People', tabExpenses:'Expenses', tabSettle:'Settle up',
+    addPersonTitle:'Add people', personNameLbl:'Name', addPerson:'Add', personPh:'e.g. Sara',
+    peopleEmpty:'No people yet. Add at least two to get started.',
+    paidBy:'paid', remove:'Remove',
+    addExpenseTitle:'Add an expense', expWhatLbl:'What for', expWhatPh:'e.g. Dinner', expAmountLbl:'Amount', expCurrencyLbl:'Currency',
+    expPayerLbl:'Who paid?', expSplitLbl:'Split between whom? (default: everyone)', addExpense:'Add expense',
+    expensesEmpty:'No expenses yet.', needPeople:'Add at least two people in the People tab first.',
+    ratesTitle:'Exchange rates', ratesHint:'You have expenses in more than one currency. Enter each rate against the base currency',
+    baseCurrency:'Base currency', rateFor:'1 {cur} equals', rateEx:'e.g. 10 {cur} = {v} {base}',
+    expenseListTitle:'Recorded expenses', grandTotalLbl:'Total in base currency',
+    balancesTitle:'Balances', planTitle:'Settle-up plan', planHint:'A suggested settlement, rounded to two decimal places.',
+    thName:'Name', thPaid:'Paid', thShare:'Share', thNet:'Net',
+    getsBack:'gets back', owes:'owes', even:'even',
+    allSettled:'Everyone is even. No transfers needed.',
+    copySummary:'Copy summary', exportBtn:'Download backup', importBtn:'Import backup', resetBtn:'Clear all',
+    copied:'Copied. Ready to paste into WhatsApp or anywhere.',
+    confirmReset:'This wipes all data from your device. Sure?',
+    confirmDelete:'Delete this item?',
+    errName:'Enter a name', errDup:'That name is already added', errAmount:'Enter a valid amount above zero',
+    errWhat:'Enter a short description', errCurrency:'Enter a 3-letter currency code', errRate:'Enter a valid rate for each currency before settling: {list}',
+    errSplit:'Pick at least one person to split between', errImport:'Invalid file',
+    foot:'Your data stays on this device only (no servers). Use “Download backup” before clearing browser data.',
+    summaryHead:'Split summary (Split Fair)', summaryTotal:'Total', summaryLine:'{name}: paid {paid}, share {share}, {net}',
+    summaryPlan:'Settle up:', transferLine:'{from} → {to}: {amt}',
+    perPerson:'per person', of:'of',
+  }
+};
+const LS='splitfair.v1';
+let S = {people:[], expenses:[], rates:{}, base:'', tab:'people'};
+let lang='ar';
+try{const raw=localStorage.getItem(LS); if(raw){const d=JSON.parse(raw); if(validBackup(d)) S=d; if(d&&['ar','en'].includes(d.lang)) lang=d.lang;}}catch(e){}
+const $=id=>document.getElementById(id);
+const T=()=>STR[lang];
+const fmt=(n,c)=>{const v=Math.round(n*100)/100; return v.toLocaleString(lang==='ar'?'ar-EG':'en-US',{minimumFractionDigits:0,maximumFractionDigits:2})+(c?' '+c:'');};
+function save(){try{S.lang=lang;localStorage.setItem(LS,JSON.stringify(S));}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
+function currenciesUsed(){const set=new Set();S.expenses.forEach(e=>set.add(e.currency));return [...set];}
+function ensureBase(){const cs=currenciesUsed(); if(!cs.length){S.base='';return;} if(!S.base||!cs.includes(S.base)) S.base=cs[0];}
+function number(s, max){const x=String(s).trim().replace(/[٠-٩۰-۹]/g,d=>d.charCodeAt(0)%16).replace('٫','.'); const v=Number(x); return /^\d+(?:\.\d+)?$/.test(x)&&v>0&&v<=max?v:NaN;}
+function validBackup(d){if(!d||!Array.isArray(d.people)||d.people.length>30||!Array.isArray(d.expenses)||d.expenses.length>200||!d.rates||typeof d.rates!=='object'||Array.isArray(d.rates)||typeof d.base!=='string'||!/^([A-Z]{3})?$/.test(d.base)||new Set(d.people).size!==d.people.length||!d.people.every(x=>typeof x==='string'&&x.trim()&&x.length<=30))return false;
+return Object.entries(d.rates).every(([k,v])=>/^[A-Z]{3}:[A-Z]{3}$/.test(k)&&typeof v==='string'&&v.length<=20)&&d.expenses.every(e=>e&&typeof e.what==='string'&&e.what.trim()&&e.what.length<=60&&typeof e.amount==='number'&&e.amount>=.01&&e.amount<=1e7&&typeof e.currency==='string'&&/^[A-Z]{3}$/.test(e.currency)&&d.people.includes(e.payer)&&Array.isArray(e.among)&&e.among.length>0&&new Set(e.among).size===e.among.length&&e.among.every(a=>d.people.includes(a)));}
+function rateOf(cur){if(cur===S.base)return 1;const r=number(S.rates[S.base+':'+cur],10000);return (isFinite(r)&&r>0)?r:null;}
+function toBase(amount,cur){const r=rateOf(cur);return r==null?null:amount*r;}
+function calc(){
+  ensureBase();
+  const paid=Object.create(null), share=Object.create(null); S.people.forEach(p=>{paid[p]=0;share[p]=0;});
+  let missing=[]; let total=0;
+  for(const e of S.expenses){
+    const b=toBase(e.amount,e.currency);
+    if(b==null){if(!missing.includes(e.currency))missing.push(e.currency);continue;}
+    const bc=Math.round(b*100);
+    total+=bc; if(paid[e.payer]!==undefined)paid[e.payer]+=bc;
+    const among=e.among&&e.among.length?e.among:S.people;
+    const q=Math.floor(bc/among.length);let rem=bc-q*among.length;
+    among.forEach(p=>{if(share[p]!==undefined){share[p]+=q+(rem>0?1:0);if(rem>0)rem--;}});
+  }
+  return {paid,share,total,missing};
+}
+function settlePlan(net){
+  const debtors=[],creditors=[],netCents=Object.create(null);
+  Object.entries(net).forEach(([p,v])=>{const c=Math.round(v*100);netCents[p]=c; if(c<0)debtors.push({p,amt:-c}); else if(c>0)creditors.push({p,amt:c});});
+  debtors.sort((a,b)=>b.amt-a.amt); creditors.sort((a,b)=>b.amt-a.amt);
+  const out=[];let i=0,j=0;
+  while(i<debtors.length&&j<creditors.length){
+    const d=debtors[i],c=creditors[j];const x=Math.min(d.amt,c.amt);
+    out.push({from:d.p,to:c.p,amt:x/100});
+    d.amt-=x;c.amt-=x;
+    if(d.amt===0)i++; if(c.amt===0)j++;
+  }
+  return {plan:out,netCents};
+}
+let splitSel=null;
+function setLang(l){lang=l;document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';document.title=T().title;
+  $('langBtn').textContent=l==='ar'?'English':'العربية';$('langBtn').lang=l==='ar'?'en':'ar';
+  $('brandAr').textContent=l==='ar'?'قسّمها بعدل':'قسّمها بعدل';
+  render();}
+function render(){
+  const t=T();
+  $('headline').innerHTML=t.headline; $('subline').textContent=t.subline;
+  $('tabPeople').textContent=t.tabPeople; $('tabExpenses').textContent=t.tabExpenses; $('tabSettle').textContent=t.tabSettle;
+  $('addPersonTitle').textContent=t.addPersonTitle; $('personNameLbl').textContent=t.personNameLbl;
+  $('personName').placeholder=t.personPh; $('addPerson').textContent=t.addPerson;
+  $('addExpenseTitle').textContent=t.addExpenseTitle; $('expWhatLbl').textContent=t.expWhatLbl; $('expWhat').placeholder=t.expWhatPh;
+  $('expAmountLbl').textContent=t.expAmountLbl; $('expCurrencyLbl').textContent=t.expCurrencyLbl;
+  $('expPayerLbl').textContent=t.expPayerLbl; $('expSplitLbl').textContent=t.expSplitLbl; $('addExpense').textContent=t.addExpense;
+  $('ratesTitle').textContent=t.ratesTitle; $('expenseListTitle').textContent=t.expenseListTitle; $('grandTotalLbl').textContent=t.grandTotalLbl;
+  $('balancesTitle').textContent=t.balancesTitle; $('planTitle').textContent=t.planTitle; $('planHint').textContent=t.planHint;
+  $('copySummary').textContent=t.copySummary; $('exportBtn').textContent=t.exportBtn; $('importBtn').textContent=t.importBtn; $('resetBtn').textContent=t.resetBtn;
+  $('copiedMsg').textContent=t.copied; $('footNote').textContent=t.foot; $('ratesHint').textContent=t.ratesHint+':';
+  renderPeople(); renderExpenseForm(); renderExpenses(); renderRates(); renderSettle();
+}
+function renderPeople(){
+  const t=T();const box=$('peopleList');box.innerHTML='';
+  if(!S.people.length){box.innerHTML='<p class="muted">'+esc(t.peopleEmpty)+'</p>';return;}
+  S.people.forEach(p=>{
+    const div=document.createElement('div');div.className='item';
+    div.innerHTML='<span class="who">'+esc(p)+'</span><button type="button" class="btn danger" data-del="'+esc(p)+'">'+esc(t.remove)+'</button>';
+    box.appendChild(div);
+  });
+}
+function renderExpenseForm(){
+  const t=T();const sel=$('expPayer');sel.innerHTML='';
+  S.people.forEach(p=>{const o=document.createElement('option');o.value=p;o.textContent=p;sel.appendChild(o);});
+  const chips=$('splitChips');chips.innerHTML='';
+  S.people.forEach(p=>{
+    const b=document.createElement('button');b.type='button';b.className='chip';
+    b.textContent=p;b.setAttribute('aria-pressed',splitSel===null||splitSel.has(p)?'true':'false');
+    b.dataset.person=p;chips.appendChild(b);
+  });
+  $('expenseForm').style.opacity=S.people.length>=2?'1':'0.55';
+}
+function renderRates(){
+  const cs=currenciesUsed();const box=$('rateFields');box.innerHTML='';
+  if(cs.length<=1){$('ratesHint').parentElement.style.display='none';return;}
+  $('ratesHint').parentElement.style.display='';
+  ensureBase();
+  const bf=document.createElement('div');bf.className='field';
+  bf.innerHTML='<label>'+esc(T().baseCurrency)+'</label>';
+  const bs=document.createElement('select');cs.forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;if(c===S.base)o.selected=true;bs.appendChild(o);});
+  bs.id='baseCur';bf.appendChild(bs);box.appendChild(bf);
+  cs.filter(c=>c!==S.base).forEach(c=>{
+    const f=document.createElement('div');f.className='rate-row';
+    const sent=document.createElement('span');sent.className='rate-sentence';sent.textContent=T().rateFor.replace('{cur}',c);
+    const i=document.createElement('input');i.dir='ltr';i.maxLength=20;i.inputMode='decimal';i.dataset.rate=c;i.value=S.rates[S.base+':'+c]||'';i.placeholder='0.00';i.setAttribute('aria-label',T().rateFor.replace('{cur}',c)+' '+S.base);
+    const tail=document.createElement('span');tail.className='rate-sentence';tail.textContent=S.base;
+    f.appendChild(sent);f.appendChild(i);f.appendChild(tail);
+    const r=rateOf(c);
+    if(isFinite(r)&&r>0){const ex=document.createElement('div');ex.className='rate-example';
+      ex.dir='ltr';ex.textContent='10 '+c+' = '+(10*r).toLocaleString('en-US',{maximumFractionDigits:5})+' '+S.base;
+      f.appendChild(ex);}
+    box.appendChild(f);
+  });
+}
+function renderExpenses(){
+  const t=T();const box=$('expenseList');box.innerHTML='';
+  if(!S.expenses.length){box.innerHTML='<p class="muted">'+esc(t.expensesEmpty)+'</p>';$('grandTotal').textContent='';return;}
+  const {total,missing}=calc();
+  S.expenses.forEach((e,idx)=>{
+    const among=e.among&&e.among.length?e.among:S.people;
+    const div=document.createElement('div');div.className='item';
+    div.innerHTML='<div><div class="who">'+esc(e.what)+' · '+fmt(e.amount,e.currency)+'</div><div class="meta">'+esc(e.payer)+' '+esc(t.paidBy)+' · '+esc(t.of)+' '+among.length+' · '+fmt(e.amount/among.length,e.currency)+' '+esc(t.perPerson)+'</div></div><button type="button" class="btn danger" data-del-exp="'+idx+'">'+esc(t.remove)+'</button>';
+    box.appendChild(div);
+  });
+  $('grandTotal').textContent=missing.length?(lang==='ar'?'بانتظار أسعار الصرف':'Rates needed'):S.base?fmt(total/100,S.base):'';
+}
+function renderSettle(){
+  const t=T();const wrap=$('balanceWrap');wrap.innerHTML='';$('planList').innerHTML='';
+  if(S.people.length<2){wrap.innerHTML='<p class="muted">'+esc(t.needPeople)+'</p>';return;}
+  if(!S.expenses.length){wrap.innerHTML='<p class="muted">'+esc(t.expensesEmpty)+'</p>';return;}
+  const {paid,share,total,missing}=calc();
+  if(missing.length){wrap.innerHTML='<p class="err">'+esc(t.errRate.replace('{list}',missing.join(', ')))+'</p>';return;}
+  const net=Object.create(null);S.people.forEach(p=>net[p]=((paid[p]||0)-(share[p]||0))/100);
+  const {plan,netCents}=settlePlan(net);
+  const tbl=document.createElement('table');
+  tbl.innerHTML='<thead><tr><th>'+esc(t.thName)+'</th><th class="num">'+esc(t.thPaid)+'</th><th class="num">'+esc(t.thShare)+'</th><th class="num">'+esc(t.thNet)+'</th></tr></thead>';
+  const tb=document.createElement('tbody');
+  S.people.forEach(p=>{
+    const n=netCents[p]/100;const cls=n>0?'pos':(n<0?'neg':'');
+    const lbl=n>0?t.getsBack:(n<0?t.owes:t.even);
+    const tr=document.createElement('tr');
+    tr.innerHTML='<td>'+esc(p)+'</td><td class="num">'+fmt(paid[p]/100,S.base)+'</td><td class="num">'+fmt(share[p]/100,S.base)+'</td><td class="num '+(cls||'')+'">'+fmt(Math.abs(n),S.base)+' '+esc(lbl)+'</td>';
+    tb.appendChild(tr);
+  });
+  tbl.appendChild(tb);wrap.appendChild(tbl);
+  const pl=$('planList');
+  if(!plan.length){pl.innerHTML='<p class="notice">'+esc(t.allSettled)+'</p>';}
+  else plan.forEach(x=>{
+    const d=document.createElement('div');d.className='transfer';
+    d.innerHTML='<b>'+esc(x.from)+'</b><span class="arrow">→</span><b>'+esc(x.to)+'</b><span class="amt">'+fmt(x.amt,S.base)+'</span>';
+    pl.appendChild(d);
+  });
+}
+function summaryText(){
+  const t=T();const {paid,share,total}=calc();const net=Object.create(null);S.people.forEach(p=>net[p]=((paid[p]||0)-(share[p]||0))/100);
+  const {plan,netCents}=settlePlan(net);
+  const L=[t.summaryHead,t.summaryTotal+': '+fmt(total/100,S.base)];
+  S.people.forEach(p=>{const n=netCents[p]/100;const lbl=n>0?t.getsBack+' '+fmt(n,S.base):(n<0?t.owes+' '+fmt(-n,S.base):t.even);
+    L.push(t.summaryLine.replace('{name}',p).replace('{paid}',fmt(paid[p]/100,S.base)).replace('{share}',fmt(share[p]/100,S.base)).replace('{net}',lbl));});
+  if(plan.length){L.push(t.summaryPlan);plan.forEach(x=>L.push(t.transferLine.replace('{from}',x.from).replace('{to}',x.to).replace('{amt}',fmt(x.amt,S.base))));}
+  return L.join('\n');
+}
+function showTab(name){
+  S.tab=name;save();
+  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===name)));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id==='panel-'+name));
+  if(name==='settle')renderSettle();
+}
+document.addEventListener('click',e=>{
+  const tab=e.target.closest('.tabs button');if(tab){showTab(tab.dataset.tab);return;}
+  const chip=e.target.closest('.chip');if(chip){const p=chip.dataset.person;
+    if(splitSel===null)splitSel=new Set(S.people);
+    if(splitSel.has(p))splitSel.delete(p);else splitSel.add(p);
+    renderExpenseForm();return;}
+  const del=e.target.closest('[data-del]');if(del&&confirm(T().confirmDelete)){S.people=S.people.filter(x=>x!==del.dataset.del);
+    S.expenses=S.expenses.filter(x=>x.payer!==del.dataset.del&&!(x.among&&x.among.includes(del.dataset.del)&&x.among.length===1));
+    S.expenses.forEach(x=>{if(x.among)x.among=x.among.filter(a=>a!==del.dataset.del);});
+    save();render();return;}
+  const delex=e.target.closest('[data-del-exp]');if(delex&&confirm(T().confirmDelete)){S.expenses.splice(+delex.dataset.delExp,1);save();render();return;}
+});
+$('addPerson').addEventListener('click',()=>{
+  const t=T();const name=$('personName').value.trim();$('peopleErr').textContent='';
+  if(!name||S.people.length>=30){$('peopleErr').textContent=t.errName;return;}
+  if(S.people.includes(name)){$('peopleErr').textContent=t.errDup;return;}
+  S.people.push(name);$('personName').value='';save();render();
+});
+$('personName').addEventListener('keydown',e=>{if(e.key==='Enter')$('addPerson').click();});
+$('addExpense').addEventListener('click',()=>{
+  const t=T();$('expErr').textContent='';
+  if(S.people.length<2){$('expErr').textContent=t.needPeople;return;}
+  const what=$('expWhat').value.trim();const amount=number($('expAmount').value,1e7);
+  const cur=($('expCurrency').value.trim().toUpperCase()||'');
+  if(!what||S.expenses.length>=200){$('expErr').textContent=t.errWhat;return;}
+  if(!isFinite(amount)||amount<.01){$('expErr').textContent=t.errAmount;return;}
+  if(!/^[A-Z]{3}$/.test(cur)){$('expErr').textContent=t.errCurrency;return;}
+  const payer=$('expPayer').value||S.people[0];
+  const among=splitSel===null?[...S.people]:[...splitSel].filter(p=>S.people.includes(p));
+  if(!among.length){$('expErr').textContent=t.errSplit;return;}
+  S.expenses.push({what,amount:Math.round(amount*100)/100,currency:cur,payer,among});
+  if(!S.base)S.base=cur;
+  $('expWhat').value='';$('expAmount').value='';splitSel=null;save();render();
+});
+document.addEventListener('change',e=>{
+  if(e.target.id==='baseCur'){S.base=e.target.value;save();render();return;}
+  if(e.target.dataset&&e.target.dataset.rate){S.rates[S.base+':'+e.target.dataset.rate]=e.target.value.trim().slice(0,20);save();renderRates();renderSettle();renderExpenses();return;}
+});
+document.addEventListener('input',e=>{if(e.target.dataset&&e.target.dataset.rate){S.rates[S.base+':'+e.target.dataset.rate]=e.target.value.trim().slice(0,20);save();}});
+$('copySummary').addEventListener('click',async()=>{
+  if(!S.expenses.length||calc().missing.length)return;
+  const txt=summaryText();
+  try{await navigator.clipboard.writeText(txt);}catch(e){
+    const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();}
+  $('copiedMsg').hidden=false;setTimeout(()=>{$('copiedMsg').hidden=true;},2600);
+});
+$('exportBtn').addEventListener('click',()=>{
+  const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='split-fair-backup.json';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+});
+$('importBtn').addEventListener('click',()=>$('importFile').click());
+$('importFile').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;if(f.size>262144){alert(T().errImport);e.target.value='';return;}const r=new FileReader();
+  r.onload=()=>{try{const d=JSON.parse(r.result);if(!validBackup(d))throw 0;
+    S={people:d.people,expenses:d.expenses,rates:d.rates||{},base:d.base||'',tab:'settle'};save();render();showTab('settle');}
+    catch(_){alert(T().errImport);}};
+  r.readAsText(f);e.target.value='';
+});
+$('resetBtn').addEventListener('click',()=>{if(confirm(T().confirmReset)){S={people:[],expenses:[],rates:{},base:'',tab:'people'};splitSel=null;save();render();showTab('people');}});
+$('langBtn').addEventListener('click',()=>{setLang(lang==='ar'?'en':'ar');save();});
+// Demo data for review/screenshots: ?demo
+const qp=new URLSearchParams(location.search);
+if(qp.get('lang')==='en'||qp.get('lang')==='ar')lang=qp.get('lang');
+setLang(lang);
+const initTab=qp.get('tab')||S.tab;
+showTab(initTab&&document.getElementById('panel-'+initTab)?initTab:'people');
+</script>
+</body>
+</html>
