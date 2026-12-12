@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1a0e1e">
+<meta name="description" content="لعبة سرعة وتركيز: اضغط لون الحبر، مو الكلمة. A reflex game: tap the ink color, not the word.">
+<title>سباق الألوان | Stroop Sprint</title>
+
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzFhMGUxZSIvPjxyZWN0IHg9IjQwIiB5PSI0MCIgd2lkdGg9IjQzMiIgaGVpZ2h0PSI0MzIiIHJ4PSI5NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNGEyYzRlIiBzdHJva2Utd2lkdGg9IjEwIi8+PGc+PHJlY3QgeD0iMTE2IiB5PSIxMzAiIHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjYiIGZpbGw9IiNlZjQ0NDQiLz48cmVjdCB4PSIyNjYiIHk9IjEzMCIgd2lkdGg9IjEzMCIgaGVpZ2h0PSIxMzAiIHJ4PSIyNiIgZmlsbD0iIzNiODJmNiIvPjxyZWN0IHg9IjExNiIgeT0iMjgwIiB3aWR0aD0iMTMwIiBoZWlnaHQ9IjEzMCIgcng9IjI2IiBmaWxsPSIjMjJjNTVlIi8+PHJlY3QgeD0iMjY2IiB5PSIyODAiIHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjYiIGZpbGw9IiNlYWIzMDgiLz48L2c+PC9zdmc+Cg==" type="image/svg+xml">
+
+<style>
+:root{color-scheme:dark;--bg:#1a0e1e;--panel:#251428;--line:#4a2c4e;--ink:#fff5fb;--muted:#d1a9cc;--accent:#f0abfc;--good:#86efac;--bad:#fca5a5}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);background:radial-gradient(700px 420px at 85% -5%,#3d1a4d 0%,transparent 70%),var(--bg);font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;line-height:1.55;-webkit-user-select:none;user-select:none}
+.wrap{width:min(520px,calc(100% - 28px));margin-inline:auto}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px;border-block-end:1px solid #4a2c4e66}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem}
+.brand img{width:34px;height:34px}
+.control{min-height:44px;border:1px solid var(--line);border-radius:12px;background:#201021;color:var(--ink);padding:8px 14px;font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.scorebar{display:flex;justify-content:space-between;gap:10px;margin-block:14px 10px;font-weight:750}
+.scorebar .best{color:var(--muted);font-weight:650}
+.card{background:linear-gradient(160deg,#331a3a,var(--panel));border:1px solid var(--line);border-radius:18px;padding:18px;text-align:center;margin-block-end:12px}
+.prompt-label{color:var(--muted);font-size:.85rem;font-weight:650}
+.word{font-size:clamp(3rem,14vw,5rem);font-weight:850;line-height:1.3;min-height:1.3em;font-family:'Segoe UI',system-ui,sans-serif}
+.timebar{height:8px;border-radius:99px;background:#17091a;margin-block-start:12px;overflow:hidden}
+.timebar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .2s linear}
+.timebar i.low{background:var(--bad)}
+.swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.swatch{border:2px solid transparent;border-radius:14px;min-height:64px;cursor:pointer}
+.swatch:active{transform:scale(.96)}
+.swatch:disabled{opacity:.35;cursor:default}
+.msg{min-height:1.5em;text-align:center;font-weight:700;margin-block:12px 0}
+.msg.good{color:var(--good)}
+.msg.bad{color:var(--bad)}
+.actions{display:flex;gap:8px;justify-content:center;margin-block-start:12px}
+.btn{background:var(--accent);color:#3b1044;border:0;border-radius:12px;min-height:48px;padding:10px 22px;font:inherit;font-weight:800;cursor:pointer}
+.btn.secondary{background:#201021;color:var(--ink);border:1px solid var(--line)}
+.feedback{text-align:center;font-size:.9rem;color:var(--muted);min-height:1.3em}
+footer{color:var(--muted);font-size:.85rem;padding-block:16px 24px;border-block-start:1px solid #4a2c4e66;margin-block-start:20px}
+.howto{color:var(--muted);font-size:.9rem;margin-block-start:10px;text-align:center}
+</style>
+</head>
+<body>
+<nav class="wrap" aria-label="Collection" style="padding-block:9px"><a id="collectionBack" href="index.html" style="color:inherit;display:inline-block;padding-block:8px">كل النماذج · All demos</a></nav>
+<header class="wrap top">
+  <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzFhMGUxZSIvPjxyZWN0IHg9IjQwIiB5PSI0MCIgd2lkdGg9IjQzMiIgaGVpZ2h0PSI0MzIiIHJ4PSI5NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNGEyYzRlIiBzdHJva2Utd2lkdGg9IjEwIi8+PGc+PHJlY3QgeD0iMTE2IiB5PSIxMzAiIHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjYiIGZpbGw9IiNlZjQ0NDQiLz48cmVjdCB4PSIyNjYiIHk9IjEzMCIgd2lkdGg9IjEzMCIgaGVpZ2h0PSIxMzAiIHJ4PSIyNiIgZmlsbD0iIzNiODJmNiIvPjxyZWN0IHg9IjExNiIgeT0iMjgwIiB3aWR0aD0iMTMwIiBoZWlnaHQ9IjEzMCIgcng9IjI2IiBmaWxsPSIjMjJjNTVlIi8+PHJlY3QgeD0iMjY2IiB5PSIyODAiIHdpZHRoPSIxMzAiIGhlaWdodD0iMTMwIiByeD0iMjYiIGZpbGw9IiNlYWIzMDgiLz48L2c+PC9zdmc+Cg==" alt=""><bdi>Stroop Sprint</bdi><span>سباق الألوان</span></div>
+  <button type="button" class="control" id="langBtn" lang="en" aria-label="Switch to English">English</button>
+</header>
+<main class="wrap">
+  <div class="scorebar"><span id="scoreLbl"></span><span class="best" id="bestLbl"></span></div>
+  <div class="card">
+    <div class="prompt-label" id="promptLbl"></div>
+    <div class="word" id="word" dir="auto">؟</div>
+    <div class="timebar"><i id="timefill" style="width:100%"></i></div>
+  </div>
+  <div class="swatches" id="swatches"></div>
+  <p class="feedback" id="feedback"></p>
+  <div class="actions"><button type="button" class="btn" id="startBtn"></button></div>
+  <p class="msg" id="msg" role="status"></p>
+  <p class="howto" id="howto"></p>
+</main>
+<footer class="wrap" id="footNote"></footer>
+<script>
+'use strict';
+const COLORS=[
+ {id:'red',hex:'#ef4444',ar:'أحمر',en:'RED'},
+ {id:'blue',hex:'#3b82f6',ar:'أزرق',en:'BLUE'},
+ {id:'green',hex:'#22c55e',ar:'أخضر',en:'GREEN'},
+ {id:'yellow',hex:'#eab308',ar:'أصفر',en:'YELLOW'},
+ {id:'purple',hex:'#a855f7',ar:'بنفسجي',en:'PURPLE'},
+ {id:'orange',hex:'#f97316',ar:'برتقالي',en:'ORANGE'},
+];
+const STR={
+ ar:{title:'سباق الألوان | Stroop Sprint',score:'النقاط: {n}',best:'الأفضل: {n}',
+  prompt:'اضغط لون الحبر، مو معنى الكلمة',start:'ابدأ (٣٠ ثانية)',again:'العب مرة ثانية',
+  howto:'الكلمة أغلب الوقت تظهر بلون يخالف معناها، وأحيانًا يطابقه. مهمتك تضغط لون الحبر بأسرع ما تقدر. كل إجابة صحيحة نقطة، والغلط يوقف السلسلة.',
+  over:'انتهى الوقت!',result:'نتيجتك: {n} إجابة صحيحة من {t} محاولة',streak:'سلسلة: {n}',
+  foot:'لعبة مجانية بدون حساب. أفضل نتيجة محفوظة على جهازك فقط.'},
+ en:{title:'Stroop Sprint | Color race',score:'Score: {n}',best:'Best: {n}',
+  prompt:'Tap the INK color, not the word\'s meaning',start:'Start (30 seconds)',again:'Play again',
+  howto:'The word usually appears in a color that differs from its meaning, and sometimes the two match. Tap the ink color as fast as you can. Each correct tap is a point; a miss breaks your streak.',
+  over:'Time up!',result:'You scored: {n} correct out of {t} tries',streak:'Streak: {n}',
+  foot:'Free game, no account. Your best score stays on your device only.'}
+};
+const LS='stroop.v1';
+let lang='ar',best=0;
+try{const d=JSON.parse(localStorage.getItem(LS)||'{}');if(d.lang)lang=d.lang;if(d.best)best=d.best;}catch(e){}
+const $=id=>document.getElementById(id);
+const T=()=>STR[lang];
+const fmtN=n=>Number(n).toLocaleString(lang==='ar'?'ar-EG':'en-US');
+function save(){try{localStorage.setItem(LS,JSON.stringify({lang,best}));}catch(e){}}
+const ROUND=30;
+let score=0,tries=0,streak=0,cur=null,deadline=0,timer=null,playing=false;
+function pick(){
+ const w=COLORS[Math.floor(Math.random()*COLORS.length)];
+ let ink=COLORS[Math.floor(Math.random()*COLORS.length)];
+ if(Math.random()<0.75){while(ink.id===w.id)ink=COLORS[Math.floor(Math.random()*COLORS.length)];}
+ cur={word:w,ink};
+ const el=$('word');el.textContent=w[lang];el.style.color=ink.hex;
+}
+function start(){
+ score=0;tries=0;streak=0;playing=true;
+ deadline=Date.now()+ROUND*1000;
+ clearInterval(timer);timer=setInterval(tick,200);
+ $('startBtn').textContent=T().again;$('msg').textContent='';$('feedback').textContent='';
+ document.querySelectorAll('.swatch').forEach(b=>b.disabled=false);
+ pick();renderScore();
+}
+function tick(){
+ const left=Math.max(0,deadline-Date.now());
+ const pct=left/(ROUND*1000)*100;
+ const f=$('timefill');f.style.width=pct+'%';f.classList.toggle('low',pct<25);
+ if(left<=0)end();
+}
+function end(){
+ playing=false;clearInterval(timer);
+ document.querySelectorAll('.swatch').forEach(b=>b.disabled=true);
+ $('word').textContent='؟';$('word').style.color='';
+ const t=T();
+ msg(t.over+' '+t.result.replace('{n}',fmtN(score)).replace('{t}',fmtN(tries)),score>0?'good':'');
+ if(score>best){best=score;save();}
+ renderScore();
+}
+function msg(t,cls){const m=$('msg');m.className='msg'+(cls?' '+cls:'');m.textContent=t;}
+function tap(id){
+ if(!playing||!cur)return;
+ if(Date.now()>=deadline){end();return;}
+ tries++;
+ if(id===cur.ink.id){score++;streak++;if(score>best){best=score;save();}$('feedback').textContent=streak>2?T().streak.replace('{n}',fmtN(streak)):'';pick();}
+ else{streak=0;$('feedback').textContent='';msg('✗','bad');setTimeout(()=>{if(playing)$('msg').textContent='';},350);}
+ renderScore();
+}
+function renderScore(){
+ $('scoreLbl').textContent=T().score.replace('{n}',fmtN(score));
+ $('bestLbl').textContent=T().best.replace('{n}',fmtN(best));
+}
+function render(){
+ const t=T();document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.title=t.title;
+ $('langBtn').textContent=lang==='ar'?'English':'العربية';$('langBtn').lang=lang==='ar'?'en':'ar';
+ $('promptLbl').textContent=t.prompt;$('howto').textContent=t.howto;$('footNote').textContent=t.foot;
+ if(!playing)$('startBtn').textContent=score>0||tries>0?t.again:t.start;
+ const sw=$('swatches');sw.innerHTML='';
+ COLORS.forEach(c=>{const b=document.createElement('button');b.type='button';b.className='swatch';b.style.background=c.hex;
+  b.setAttribute('aria-label',c[lang]);b.textContent=c[lang];b.style.color='#111';b.disabled=!playing;b.addEventListener('click',()=>tap(c.id));sw.appendChild(b);});
+ renderScore();
+}
+$('startBtn').addEventListener('click',start);
+$('langBtn').addEventListener('click',()=>{lang=lang==='ar'?'en':'ar';save();render();if(playing&&cur)$('word').textContent=cur.word[lang];});
+const qp=new URLSearchParams(location.search);
+if(qp.get('lang')==='en'||qp.get('lang')==='ar')lang=qp.get('lang');
+render();
+</script>
+</body>
+</html>
